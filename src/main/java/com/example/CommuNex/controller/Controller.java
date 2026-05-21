@@ -61,6 +61,23 @@ public class Controller {
 		return CnexService.createSkill(skill);
 	}
 	
+	@GetMapping("/complaints")
+	public List<Issue> getAllComplaints() {
+		return CnexService.findAllIssues();
+	}
+
+	@GetMapping("/complaints/status/{status}")
+	public List<Issue> getComplaintsByStatus(@PathVariable String status) {
+		return CnexService.findIssuesByStatus(status);
+	}
+
+	@GetMapping("/complaints/{id}")
+	public ResponseEntity<Issue> getComplaintById(@PathVariable Long id) {
+		Issue issue = CnexService.findIssueById(id);
+		if (issue == null) return ResponseEntity.notFound().build();
+		return ResponseEntity.ok(issue);
+	}
+
 	@PostMapping("/createissue")
 	public ResponseEntity<String> createIssue(
 			@RequestParam("issue") String name,

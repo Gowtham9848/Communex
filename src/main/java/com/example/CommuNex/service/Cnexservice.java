@@ -57,7 +57,19 @@ public class Cnexservice {
 	 public Skill createSkill(Skill skill) {
 		 return SkillRepository.save(skill);
 	 }
-	 public Issue createIssue(String name,String description,String location,MultipartFile image) throws IOException {
+	 public List<Issue> findAllIssues() {
+	 return IssueRepository.findAll();
+ }
+
+ public List<Issue> findIssuesByStatus(String status) {
+	 return IssueRepository.findByStatus(status);
+ }
+
+ public Issue findIssueById(Long id) {
+	 return IssueRepository.findById(id).orElse(null);
+ }
+
+ public Issue createIssue(String name,String description,String location,MultipartFile image) throws IOException {
 		 Issue issue = new Issue();
 		 issue.setName(name);
 		 issue.setDescription(description);
